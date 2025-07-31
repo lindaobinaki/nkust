@@ -1,0 +1,279 @@
+/* 移動端導航優化樣式 */
+
+/* 底部導航欄（適用於移動端） */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface-color);
+  border-top: 1px solid var(--border-color);
+  z-index: 1000;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-bottom-nav-items {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: var(--spacing-xs) 0;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xs);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-width: 60px;
+  min-height: 56px;
+}
+
+.mobile-nav-item.active {
+  color: var(--primary-color);
+}
+
+.mobile-nav-item:hover {
+  color: var(--primary-hover);
+}
+
+.mobile-nav-icon {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.mobile-nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 浮動操作按鈕 */
+.fab {
+  position: fixed;
+  bottom: 80px;
+  right: var(--spacing-md);
+  width: 56px;
+  height: 56px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.fab:hover {
+  background: var(--primary-hover);
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+/* 手勢導航支持 */
+.gesture-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 滑動指示器 */
+.swipe-indicator {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: pulse 2s infinite;
+}
+
+.swipe-indicator.left {
+  left: var(--spacing-sm);
+}
+
+.swipe-indicator.right {
+  right: var(--spacing-sm);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 0.3; }
+}
+
+/* 觸控友好的按鈕樣式 */
+.touch-button {
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--primary-color);
+  color: white;
+  font-size: var(--font-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-button:hover {
+  background: var(--primary-hover);
+}
+
+.touch-button:active {
+  transform: scale(0.98);
+  background: var(--primary-hover);
+}
+
+.touch-button:disabled {
+  background: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.touch-button-secondary {
+  background: var(--text-secondary);
+}
+
+.touch-button-outline {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.touch-button-outline:hover,
+.touch-button-outline:active {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* 響應式斷點 */
+@media (max-width: 768px) {
+  /* 啟用底部導航 */
+  .mobile-bottom-nav {
+    display: block;
+  }
+  
+  /* 為底部導航留出空間 */
+  .main-content {
+    padding-bottom: calc(var(--spacing-lg) + 70px);
+  }
+  
+  /* 調整 FAB 位置 */
+  .fab {
+    bottom: 90px;
+  }
+  
+  /* 隱藏滑動指示器在小螢幕 */
+  .swipe-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .fab {
+    right: var(--spacing-sm);
+    bottom: 85px;
+  }
+  
+  .mobile-nav-item {
+    min-width: 50px;
+    min-height: 50px;
+  }
+  
+  .mobile-nav-icon {
+    font-size: 18px;
+  }
+  
+  .mobile-nav-label {
+    font-size: 9px;
+  }
+}
+
+/* 橫向手機優化 */
+@media (max-width: 768px) and (orientation: landscape) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+  
+  .main-content {
+    padding-bottom: var(--spacing-lg);
+  }
+  
+  .fab {
+    bottom: var(--spacing-md);
+  }
+}
+
+/* 安全區域適配（iPhone X 及以上） */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .fab {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 深色模式適配（手動啟用） */
+/* 使用 .dark-mode 類別來手動啟用深色模式 */
+/*
+@media (prefers-color-scheme: dark) {
+  .mobile-bottom-nav {
+    background: var(--surface-color);
+    border-top-color: var(--border-color);
+  }
+  
+  .fab {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+*/
+
+/* 減少動畫（使用者偏好設定） */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-item,
+  .fab,
+  .touch-button {
+    transition: none;
+  }
+  
+  .swipe-indicator {
+    animation: none;
+  }
+  
+  .fab:hover {
+    transform: none;
+  }
+}
+
+/* 高對比模式適配 */
+@media (prefers-contrast: high) {
+  .mobile-bottom-nav {
+    border-top: 2px solid var(--text-primary);
+  }
+  
+  .mobile-nav-item {
+    border: 1px solid transparent;
+  }
+  
+  .mobile-nav-item.active {
+    border-color: var(--primary-color);
+  }
+}

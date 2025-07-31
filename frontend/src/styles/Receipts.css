@@ -1,0 +1,898 @@
+/* 收據頁面樣式 */
+.receipts-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.receipts-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.receipts-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.receipts-header p {
+  margin: 10px 0 0 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* 載入和錯誤狀態 */
+.receipts-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.receipts-error {
+  background: #fee;
+  border: 1px solid #fcc;
+  color: #c66;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* 摘要卡片 */
+.receipts-summary {
+  margin-bottom: 30px;
+}
+
+.receipts-summary h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 4px solid;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card.total-card {
+  border-left-color: #3498db;
+}
+
+.summary-card.paid-card {
+  border-left-color: #27ae60;
+}
+
+.summary-card.unpaid-card {
+  border-left-color: #e74c3c;
+}
+
+.summary-card.status-card {
+  border-left-color: #f39c12;
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-right: 20px;
+  opacity: 0.8;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.card-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.card-value.amount {
+  color: #2c3e50;
+}
+
+.card-value.status-paid {
+  color: #27ae60;
+}
+
+.card-value.status-partial {
+  color: #f39c12;
+}
+
+.card-value.status-unpaid {
+  color: #e74c3c;
+}
+
+.card-value.status-printable {
+  color: #3498db;
+}
+
+/* 狀態警告 */
+.receipt-alerts {
+  margin-bottom: 20px;
+}
+
+.alert {
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.alert-icon {
+  font-size: 1.5rem;
+  margin-right: 15px;
+}
+
+.alert-warning {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+}
+
+.alert-danger {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.alert-success {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.alert-info {
+  background: #d1ecf1;
+  border: 1px solid #bee5eb;
+  color: #0c5460;
+}
+
+/* 收據項目表格 */
+.receipts-table-container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.receipts-table-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.receipts-table-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.refresh-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refresh-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.receipts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.receipts-table th,
+.receipts-table td {
+  padding: 15px 20px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.receipts-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.receipts-table tr:hover {
+  background: #f8f9fa;
+}
+
+.receipts-table td {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* 收據狀態樣式 */
+.receipt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.receipt-status.status-paid {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.receipt-status.status-partial {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.receipt-status.status-unpaid {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.receipt-status.status-printable {
+  background: #cce7ff;
+  color: #0066cc;
+  border: 1px solid #99d6ff;
+}
+
+.receipt-status.status-unknown {
+  background: #e2e3e5;
+  color: #383d41;
+  border: 1px solid #d6d8db;
+}
+
+/* 金額樣式 */
+.amount {
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+.amount.total {
+  color: #2c3e50;
+}
+
+.amount.paid {
+  color: #27ae60;
+}
+
+.amount.unpaid {
+  color: #e74c3c;
+}
+
+/* 聯絡資訊 */
+.contact-info {
+  font-size: 0.8rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* 空狀態 */
+.receipts-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.empty-description {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+  .receipts-container {
+    padding: 15px;
+  }
+
+  .receipts-header {
+    padding: 20px;
+  }
+
+  .receipts-header h1 {
+    font-size: 2rem;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .summary-card {
+    padding: 20px;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+  }
+
+  .card-value {
+    font-size: 1.5rem;
+  }
+
+  .receipts-table-container {
+    overflow-x: auto;
+  }
+
+  .receipts-table {
+    min-width: 600px;
+  }
+
+  .receipts-table th,
+  .receipts-table td {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+
+  .receipts-table-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .refresh-button {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .alert {
+    padding: 12px 15px;
+  }
+
+  .alert-icon {
+    font-size: 1.3rem;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .receipts-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .receipts-header p {
+    font-size: 1rem;
+  }
+
+  .summary-card {
+    padding: 15px;
+  }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-right: 12px;
+  }
+
+  .card-value {
+    font-size: 1.3rem;
+  }
+
+  .receipts-table th,
+  .receipts-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* HTML 查看按鈕樣式 */
+.view-html-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.view-html-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #5a6fd8 0%, #6b4a9d 100%);
+}
+
+.view-html-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.no-html-available {
+  color: #999;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* HTML 查看器樣式 */
+.html-viewer-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.html-viewer-header {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 8px 8px 0 0;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.html-viewer-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.close-html-button {
+  background: #ff4757;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-html-button:hover {
+  background: #ff3742;
+  transform: scale(1.1);
+}
+
+.html-viewer-content {
+  background: white;
+  width: 100%;
+  max-width: 1000px;
+  height: 80vh;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.html-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.html-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.html-loading .loading-spinner {
+  margin-bottom: 15px;
+}
+
+/* 響應式設計 - HTML 查看器 */
+@media (max-width: 768px) {
+  .html-viewer-container {
+    padding: 10px;
+  }
+  
+  .html-viewer-header {
+    padding: 10px 15px;
+  }
+  
+  .html-viewer-header h3 {
+    font-size: 1rem;
+  }
+  
+  .html-viewer-content {
+    height: 70vh;
+  }
+  
+  .view-html-button {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+}
+
+/* 收據檢視器樣式 */
+.receipt-viewer {
+  margin-top: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+}
+
+.receipt-viewer-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.receipt-viewer-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.receipt-viewer-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.receipt-viewer-actions .download-button,
+.receipt-viewer-actions .close-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.receipt-viewer-actions .download-button {
+  background: #10b981;
+  color: white;
+}
+
+.receipt-viewer-actions .download-button:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.receipt-viewer-actions .close-button {
+  background: #ef4444;
+  color: white;
+}
+
+.receipt-viewer-actions .close-button:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.receipt-viewer-content {
+  padding: 0;
+  background: white;
+}
+
+.receipt-iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+}
+
+/* 響應式設計 - 收據檢視器 */
+@media (max-width: 768px) {
+  .receipt-viewer-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .receipt-viewer-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .receipt-iframe {
+    height: 500px;
+  }
+}
+
+/* 錯誤狀態樣式 */
+.error-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.error-state h2 {
+  color: #e74c3c;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.error-state p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.receipts-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 20px;
+}
+
+.receipts-page .receipts-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 載入容器樣式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.loading-container p {
+  margin: 15px 0 0 0;
+  color: #667eea;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* 錯誤容器樣式 */
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.error-message {
+  text-align: center;
+  max-width: 500px;
+}
+
+.error-message h3 {
+  color: #e74c3c;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.error-message p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.retry-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.retry-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #5a6fd8 0%, #6b4a9d 100%);
+}
+
+/* 沒有資料容器樣式 */
+.no-data-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.no-data-message {
+  text-align: center;
+  max-width: 500px;
+}
+
+.no-data-message h3 {
+  color: #666;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.no-data-message p {
+  color: #888;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* 費用名稱樣式 */
+.fee-name {
+  max-width: 200px;
+}
+
+.fee-name-text {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+/* 學期樣式 */
+.semester {
+  font-weight: 500;
+  color: #555;
+}
+
+/* 收據資訊樣式 */
+.receipt-info {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* 下載動作樣式 */
+.download-action {
+  text-align: center;
+}
+
+.download-button {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.download-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #218838 0%, #1e7e8c 100%);
+}
+
+.download-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.download-unavailable {
+  color: #999;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* 收據行樣式 */
+.receipt-row {
+  transition: background-color 0.2s ease;
+}
+
+.receipt-row:hover {
+  background-color: #f8f9fa;
+}

@@ -1,0 +1,278 @@
+/* RWD 示例頁面樣式 */
+
+.rwd-demo {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.demo-header {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  background: var(--surface-color);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow);
+}
+
+.demo-header h1 {
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--text-primary);
+  font-size: var(--font-3xl);
+  font-weight: 700;
+}
+
+.demo-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-lg);
+}
+
+.demo-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.demo-section h2 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-primary);
+  font-size: var(--font-2xl);
+  font-weight: 600;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+/* 按鈕網格 */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+/* 可見性示例 */
+.demo-visibility {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* 響應式斷點 */
+@media (max-width: 1024px) {
+  .demo-header {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .demo-header h1 {
+    font-size: var(--font-2xl);
+  }
+  
+  .demo-header p {
+    font-size: var(--font-md);
+  }
+  
+  .button-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .demo-header {
+    padding: var(--spacing-md) 0;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .demo-header h1 {
+    font-size: var(--font-xl);
+  }
+  
+  .demo-header p {
+    font-size: var(--font-sm);
+    padding: 0 var(--spacing-md);
+  }
+  
+  .demo-section {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .demo-section h2 {
+    font-size: var(--font-xl);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .button-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .demo-visibility {
+    grid-template-columns: 1fr;
+  }
+  
+  /* 啟用卡片式表格 */
+  .responsive-table-container {
+    overflow: visible;
+  }
+  
+  .responsive-table-container::before {
+    display: none;
+  }
+  
+  .card-table .responsive-table,
+  .card-table .responsive-table thead,
+  .card-table .responsive-table tbody,
+  .card-table .responsive-table th,
+  .card-table .responsive-table td,
+  .card-table .responsive-table tr {
+    display: block;
+  }
+  
+  .card-table .responsive-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  .card-table .responsive-table tr {
+    background: var(--surface-color);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow);
+    border: none;
+  }
+  
+  .card-table .responsive-table td {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-left: 35%;
+    padding-bottom: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    text-align: left;
+  }
+  
+  .card-table .responsive-table td:before {
+    content: attr(data-label) ": ";
+    position: absolute;
+    left: 0;
+    width: 30%;
+    padding-right: var(--spacing-xs);
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: left;
+  }
+  
+  .card-table .responsive-table td:last-child {
+    border-bottom: none;
+  }
+  
+  /* 在手機上啟用卡片表格 */
+  .responsive-table-container {
+    overflow: visible;
+  }
+  
+  .responsive-table {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-header h1 {
+    font-size: var(--font-lg);
+  }
+  
+  .demo-section h2 {
+    font-size: var(--font-lg);
+  }
+  
+  .button-grid {
+    gap: var(--spacing-sm);
+  }
+}
+
+/* 特殊的表格卡片樣式適用於小螢幕 */
+@media (max-width: 600px) {
+  .responsive-table-container .responsive-table,
+  .responsive-table-container .responsive-table thead,
+  .responsive-table-container .responsive-table tbody,
+  .responsive-table-container .responsive-table th,
+  .responsive-table-container .responsive-table td,
+  .responsive-table-container .responsive-table tr {
+    display: block;
+  }
+  
+  .responsive-table-container .responsive-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  .responsive-table-container .responsive-table tr {
+    background: var(--surface-color);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow);
+    border: none;
+  }
+  
+  .responsive-table-container .responsive-table td {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-left: 35%;
+    padding-bottom: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    text-align: left;
+  }
+  
+  .responsive-table-container .responsive-table td:before {
+    content: attr(data-label) ": ";
+    position: absolute;
+    left: 0;
+    width: 30%;
+    padding-right: var(--spacing-xs);
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: left;
+  }
+  
+  .responsive-table-container .responsive-table td:last-child {
+    border-bottom: none;
+  }
+  
+  .responsive-table-container::before {
+    display: none;
+  }
+}
+
+/* 橫向手機優化 */
+@media (max-width: 768px) and (orientation: landscape) {
+  .demo-header {
+    padding: var(--spacing-sm) 0;
+  }
+  
+  .button-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .demo-visibility {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 高解析度螢幕優化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .demo-header {
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* 深色模式支援（手動啟用） */
+/* 使用 .dark-mode 類別來手動啟用深色模式 */
+/*
+@media (prefers-color-scheme: dark) {
+  .rwd-demo {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  }
+}
+*/

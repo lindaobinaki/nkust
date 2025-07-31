@@ -1,0 +1,478 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-color);
+}
+
+.header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0 var(--spacing-md);
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 1000;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  font-size: var(--font-2xl);
+  font-weight: bold;
+  margin: 0;
+  color: white;
+}
+
+/* 桌面導航 */
+.desktop-nav {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
+  font-size: var(--font-md);
+  font-weight: 500;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 下拉選單樣式 */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-trigger {
+  color: white;
+  background: none;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
+  font-size: var(--font-md);
+  font-weight: 500;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: var(--spacing-xs);
+}
+
+.dropdown-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown.active .dropdown-trigger {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dropdown-arrow {
+  font-size: var(--font-xs);
+  transition: transform 0.2s ease;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  min-width: 160px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu .nav-link {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: 0;
+  margin: 0;
+  min-height: auto;
+  font-size: var(--font-sm);
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-menu .nav-link:first-child {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.dropdown-menu .nav-link:last-child {
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.dropdown-menu .nav-link:hover {
+  background-color: var(--background-color);
+}
+
+.dropdown-menu .nav-link.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.user-name {
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.logout-btn {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.logout-btn:hover {
+  background-color: var(--secondary-hover);
+}
+
+/* 手機選單按鈕 */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+  margin-left: var(--spacing-sm);
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  width: 24px;
+  height: 18px;
+  position: relative;
+  transform: rotate(0deg);
+  transition: 0.3s ease-in-out;
+}
+
+.hamburger span {
+  display: block;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 3px;
+  opacity: 1;
+  left: 0;
+  transform: rotate(0deg);
+  transition: 0.25s ease-in-out;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0px;
+}
+
+.hamburger span:nth-child(2) {
+  top: 7px;
+}
+
+.hamburger span:nth-child(3) {
+  top: 14px;
+}
+
+.hamburger.open span:nth-child(1) {
+  top: 7px;
+  transform: rotate(135deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  left: -60px;
+}
+
+.hamburger.open span:nth-child(3) {
+  top: 7px;
+  transform: rotate(-135deg);
+}
+
+/* 手機導航選單 */
+.mobile-nav {
+  position: fixed;
+  top: 60px;
+  left: -100%;
+  width: 280px;
+  height: calc(100vh - 60px);
+  background-color: white;
+  box-shadow: var(--shadow-hover);
+  transition: left 0.3s ease;
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.mobile-nav.open {
+  left: 0;
+}
+
+.mobile-nav-content {
+  padding: var(--spacing-md);
+}
+
+.mobile-nav .nav-link {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-xs);
+  transition: background-color 0.2s ease;
+  font-size: var(--font-md);
+  font-weight: 500;
+  min-height: 56px;
+}
+
+.mobile-nav .nav-link:hover {
+  background-color: var(--background-color);
+}
+
+.mobile-nav .nav-link.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.mobile-nav .icon {
+  margin-right: var(--spacing-md);
+  font-size: var(--font-lg);
+  width: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 手機導航分組樣式 */
+.mobile-nav-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.mobile-nav-group-title {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--background-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.mobile-nav-group-title .icon {
+  margin-right: var(--spacing-sm);
+  font-size: var(--font-md);
+  width: 20px;
+}
+
+.mobile-nav-group .nav-link {
+  margin-left: var(--spacing-md);
+  padding-left: var(--spacing-lg);
+  border-left: 2px solid var(--border-color);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* 手機選單遮罩 */
+.mobile-nav-overlay {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 60px);
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  width: 100%;
+  min-height: calc(100vh - 60px);
+}
+
+/* 平板響應式 (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header-content {
+    padding: 0 var(--spacing-md);
+  }
+  
+  .desktop-nav {
+    gap: var(--spacing-sm);
+  }
+  
+  .nav-link {
+    padding: var(--spacing-sm);
+    font-size: var(--font-sm);
+  }
+  
+  .dropdown-trigger {
+    padding: var(--spacing-sm);
+    font-size: var(--font-sm);
+  }
+  
+  .dropdown-menu {
+    min-width: 140px;
+  }
+  
+  .dropdown-menu .nav-link {
+    font-size: var(--font-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .main-content {
+    padding: var(--spacing-md);
+  }
+}
+
+/* 手機響應式 (0px - 767px) */
+@media (max-width: 767px) {
+  .header {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .header-content {
+    height: 56px;
+  }
+  
+  .logo {
+    font-size: var(--font-xl);
+  }
+  
+  /* 隱藏桌面導航 */
+  .desktop-nav {
+    display: none;
+  }
+  
+  /* 顯示手機選單按鈕 */
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .user-info {
+    gap: var(--spacing-sm);
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .logout-btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-xs);
+    min-width: 40px;
+    min-height: 40px;
+  }
+  
+  .main-content {
+    padding: var(--spacing-sm);
+  }
+  
+  /* 調整手機導航位置 */
+  .mobile-nav {
+    top: 56px;
+    height: calc(100vh - 56px);
+  }
+  
+  .mobile-nav-overlay {
+    top: 56px;
+    height: calc(100vh - 56px);
+  }
+}
+
+/* 超小螢幕 (0px - 479px) */
+@media (max-width: 479px) {
+  .header {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .logo {
+    font-size: var(--font-lg);
+  }
+  
+  .mobile-nav {
+    width: 100%;
+  }
+  
+  .logout-btn {
+    padding: var(--spacing-xs);
+    font-size: var(--font-xs);
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* 橫向手機優化 */
+@media (max-width: 767px) and (orientation: landscape) {
+  .header-content {
+    height: 48px;
+  }
+  
+  .mobile-nav {
+    top: 48px;
+    height: calc(100vh - 48px);
+  }
+  
+  .mobile-nav-overlay {
+    top: 48px;
+    height: calc(100vh - 48px);
+  }
+}
+
+/* 高解析度螢幕優化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hamburger span {
+    height: 2px;
+  }
+}

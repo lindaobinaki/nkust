@@ -1,0 +1,9 @@
+{
+  "name": "external-start",
+  "version": "1.0.0",
+  "description": "External access startup script for React frontend",
+  "scripts": {
+    "start:external": "HOST=0.0.0.0 PORT=3000 react-scripts start",
+    "start:external-win": "set HOST=0.0.0.0 && set PORT=3000 && react-scripts start"
+  }
+}

@@ -1,0 +1,210 @@
+/* 免責聲明樣式 */
+.disclaimer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.disclaimer-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  max-height: 90vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: disclaimerSlideIn 0.3s ease-out;
+}
+
+@keyframes disclaimerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.disclaimer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 30px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.disclaimer-header h2 {
+  margin: 0;
+  color: #1976d2;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.disclaimer-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.disclaimer-close:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.disclaimer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px;
+  line-height: 1.6;
+}
+
+.disclaimer-content section {
+  margin-bottom: 30px;
+}
+
+.disclaimer-content section:last-child {
+  margin-bottom: 0;
+}
+
+.disclaimer-content h3 {
+  color: #1976d2;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e3f2fd;
+}
+
+.disclaimer-content h4 {
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0 10px 0;
+}
+
+.disclaimer-content p {
+  color: #555;
+  font-size: 15px;
+  margin: 0 0 12px 0;
+  text-align: justify;
+}
+
+.disclaimer-content strong {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.disclaimer-footer {
+  padding: 20px 30px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: center;
+}
+
+.disclaimer-confirm {
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+}
+
+.disclaimer-confirm:hover {
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+}
+
+.disclaimer-confirm:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+  .disclaimer-overlay {
+    padding: 10px;
+  }
+  
+  .disclaimer-modal {
+    max-height: 95vh;
+  }
+  
+  .disclaimer-header {
+    padding: 20px;
+  }
+  
+  .disclaimer-header h2 {
+    font-size: 20px;
+  }
+  
+  .disclaimer-content {
+    padding: 20px;
+  }
+  
+  .disclaimer-content h3 {
+    font-size: 18px;
+  }
+  
+  .disclaimer-content h4 {
+    font-size: 15px;
+  }
+  
+  .disclaimer-content p {
+    font-size: 14px;
+  }
+  
+  .disclaimer-footer {
+    padding: 15px 20px;
+  }
+  
+  .disclaimer-confirm {
+    padding: 10px 25px;
+    font-size: 15px;
+  }
+}
+
+/* 滾動條樣式 */
+.disclaimer-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.disclaimer-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.disclaimer-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.disclaimer-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

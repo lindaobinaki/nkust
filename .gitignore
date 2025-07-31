@@ -1,0 +1,7 @@
+nkust.zip
+backend/venv/
+*.onnx
+*.pyd
+.env/
+__pycache__/
+bfg-1.14.0.jargit commit -m 

@@ -1,0 +1,547 @@
+// 支援跨裝置的API配置
+const getAPIBaseURL = (): string => {
+  // 優先使用環境變數
+  if (process.env.REACT_APP_API_BASE_URL) {
+    return process.env.REACT_APP_API_BASE_URL;
+  }
+  
+  const hostname = window.location.hostname;
+  const port = window.location.port;
+  const protocol = window.location.protocol;
+  
+  // 調試信息
+  console.log(`🔍 API URL 配置檢測: hostname=${hostname}, port=${port}, protocol=${protocol}`);
+  console.log(`🔍 完整 URL: ${window.location.href}`);
+  
+  // 強制使用 Nginx 反向代理 - 統一解決方案
+  // 不管是透過 localhost 還是 localhost:3000 訪問，都透過 Nginx 代理
+  console.log('� 統一使用 Nginx 反向代理: http://localhost/api');
+  return 'http://localhost/api';
+};
+
+const API_BASE_URL = 'http://localhost/api';
+
+// 輸出調試信息
+console.log(`🚀 API_BASE_URL 設定為: ${API_BASE_URL}`);
+
+// 網路重試配置
+interface RetryConfig {
+  maxRetries: number;
+  baseDelay: number;
+  maxDelay: number;
+}
+
+const DEFAULT_RETRY_CONFIG: RetryConfig = {
+  maxRetries: 2,
+  baseDelay: 500,
+  maxDelay: 2000
+};
+
+export interface LoginRequest {
+  student_id: string;
+  password: string;
+}
+
+export interface StudentBasicInfo {
+  姓名: string;
+  學制: string;
+  科系: string;
+  班級: string;
+  學號: string;
+  在學狀態: string;
+}
+
+export interface DetailedStudentInfo {
+  student_id: string;
+  basic_info: StudentBasicInfo;
+  other_info: Record<string, string>;
+  extraction_info: {
+    source: string;
+    timestamp: string;
+    page_title: string;
+  };
+}
+
+export interface Course {
+  course_code: string;
+  course_name: string;
+  credits: number;
+  instructor: string;
+  time_slot: string;
+  classroom: string;
+}
+
+export interface SemesterProgress {
+  today: string;
+  today_chinese: string;
+  current_week: number;
+  progress_percentage: number;
+  semester_start: string;
+  semester_end: string;
+  academic_year: string;
+  semester: string;
+  total_days: number;
+  elapsed_days: number;
+}
+
+export interface Schedule {
+  student_id?: string;
+  courses: Course[];
+  semester?: Record<string, any>;
+  last_updated?: string;
+  formatted_table?: {
+    weekdays: Array<{
+      key: string;
+      chinese: string;
+      english: string;
+    }>;
+    time_slots: Array<{
+      period: string;
+      start_time: string;
+      end_time: string;
+      display: string;
+    }>;
+    schedule: Record<string, {
+      period: string;
+      display: string;
+      start_time: string;
+      end_time: string;
+      courses: Record<string, {
+        day_chinese: string;
+        day_english: string;
+        course: {
+          course_name: string;
+          instructor: string;
+          classroom: string;
+          course_code: string;
+          credits: number;
+          formatted_text: string;
+        } | null;
+      }>;
+    }>;
+    summary: {
+      total_periods: number;
+      total_weekdays: number;
+      courses_count: number;
+      mapped_courses: number;
+    };
+  };
+}
+
+export interface StudentData {
+  student_info: {
+    student_id: string;
+    name: string;
+    department: string;
+    grade: string;
+    class_name: string;
+    academic_year?: string;
+    semester?: string;
+  };
+  schedule?: Schedule;
+  transcript?: any;
+  detailed_info?: {
+    academic_system?: string;
+    enrollment_status?: string;
+    extraction_source?: string;
+    extraction_time?: string;
+    student_number?: string;
+    gender?: string;
+    email?: string;
+  };
+}
+
+export interface Grade {
+  course_name: string;
+  credits: number;
+  required_optional: string;
+  midterm_score: string;
+  final_score: string;
+  score: string; // 主要成績（優先使用final_score，然後midterm_score）
+  notes: string;
+}
+
+export interface GradesSummary {
+  student_info: {
+    student_id: string;
+    student_name: string;
+    academic_year: string;
+    semester: string;
+  };
+  academic_performance: {
+    gpa: number;
+    total_credits: number;
+    earned_credits: number;
+    total_courses: number;
+    credit_completion_rate: number;
+  };
+  grade_distribution: {
+    counts: {
+      A: number;
+      B: number;
+      C: number;
+      D: number;
+      F: number;
+      Other: number;
+    };
+    percentages: {
+      A_percentage: number;
+      B_percentage: number;
+      C_percentage: number;
+      D_percentage: number;
+      F_percentage: number;
+      Other_percentage: number;
+    };
+    total_courses: number;
+  };
+  extraction_time: string;
+}
+
+export interface GradesResponse {
+  success: boolean;
+  message: string;
+  data: GradesData;
+}
+
+export interface GradesData {
+  student_name: string;
+  student_id: string;
+  academic_year: string;
+  semester: string;
+  grades: Grade[];
+  statistics: {
+    overall_average: string;
+    conduct_score: string;
+    class_rank: string;
+    class_total: string;
+    department_rank: string;
+    department_total: string;
+  };
+  grades_table_found: boolean;
+  total_credits: number;
+  earned_credits: number;
+  gpa: number;
+  semester_summary: {
+    total_courses: number;
+    total_credits: number;
+    earned_credits: number;
+    gpa: number;
+    credit_completion_rate: number;
+  };
+  extraction_time: string;
+  no_data?: boolean;  // 標識是否為無相關資料
+  message?: string;   // 訊息內容
+}
+
+// 請假相關類型定義
+export interface LeaveRecord {
+  '日期': string;
+  '假單編號': string;
+  '請假節次': string;
+  '主要假別': string;
+  '請假節數': string;
+  '假別統計'?: Record<string, number>;
+  [key: string]: string | Record<string, number> | undefined;  // 允許其他動態欄位
+}
+
+export interface LeavesData {
+  leaves: LeaveRecord[];
+  total_count: number;
+  last_updated: string;
+  academic_year?: string;
+  semester?: string;
+}
+
+export interface LeavesResponse {
+  success: boolean;
+  message: string;
+  data: LeavesData;
+}
+
+// 期中預警相關類型定義
+export interface Warning {
+  course_name: string;
+  class_name: string;
+  group: string;
+  instructor: string;
+  warning_status: string;
+  warning_reason: string;
+  remarks: string;
+  academic_year: string;
+  semester: string;
+}
+
+export interface MidWarningData {
+  student_name: string;
+  student_id: string;
+  academic_year: string;
+  semester: string;
+  warnings: Warning[];
+  warning_table_found: boolean;
+  total_warnings: number;
+  extraction_time: string;
+  no_data?: boolean;  // 標識是否為無相關資料
+  message?: string;   // 訊息內容
+}
+
+export interface MidWarningResponse {
+  success: boolean;
+  message: string;
+  data: MidWarningData;
+}
+
+export interface MidWarningSummary {
+  student_info: {
+    student_id: string;
+    student_name: string;
+    academic_year: string;
+    semester: string;
+  };
+  warning_statistics: {
+    total_warnings: number;
+    warning_courses: number;
+    has_warnings: boolean;
+    warning_table_found: boolean;
+  };
+  warning_details: Warning[];
+  extraction_time: string;
+}
+
+class ApiService {
+  private getAuthHeaders(): HeadersInit {
+    const token = localStorage.getItem('access_token');
+    return {
+      'Content-Type': 'application/json',
+      ...(token && { Authorization: `Bearer ${token}` })
+    };
+  }
+
+  // 網路重試函數
+  private async retryRequest(
+    requestFn: () => Promise<Response>,
+    config: RetryConfig = DEFAULT_RETRY_CONFIG
+  ): Promise<Response> {
+    let lastError: Error = new Error('Unknown error');
+    
+    for (let attempt = 0; attempt <= config.maxRetries; attempt++) {
+      try {        const response = await Promise.race([
+          requestFn(),
+          new Promise<never>((_, reject) => 
+            setTimeout(() => reject(new Error('Request timeout')), 10000)
+          )
+        ]);
+        
+        // 如果請求成功或是業務邏輯錯誤（不需要重試），直接返回
+        if (response.ok || response.status < 500) {
+          return response;
+        }
+        
+        // 伺服器錯誤，準備重試
+        throw new Error(`Server error: ${response.status}`);
+      } catch (error) {
+        lastError = error instanceof Error ? error : new Error(String(error));
+        
+        // 最後一次嘗試，不再重試
+        if (attempt === config.maxRetries) {
+          break;
+        }
+        
+        // 計算延遲時間（指數退避）
+        const delay = Math.min(
+          config.baseDelay * Math.pow(2, attempt),
+          config.maxDelay
+        );
+        
+        console.warn(`Request failed (attempt ${attempt + 1}/${config.maxRetries + 1}), retrying in ${delay}ms:`, lastError.message);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
+    
+    throw lastError;
+  }
+
+  async post<T>(endpoint: string, data: any): Promise<T> {
+    const response = await this.retryRequest(() => 
+      fetch(`${API_BASE_URL}${endpoint}`, {
+        method: 'POST',
+        headers: this.getAuthHeaders(),
+        body: JSON.stringify(data)
+      })
+    );
+
+    if (!response.ok) {
+      let errorMessage = '請求失敗';
+      try {
+        const error = await response.json();
+        errorMessage = error.detail || error.message || `HTTP ${response.status}: ${response.statusText}`;
+      } catch {
+        errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+      }
+      
+      // 提供更詳細的錯誤資訊
+      if (response.status === 0 || !response.status) {
+        errorMessage = '網路連接失敗，請檢查網路設定和伺服器地址';
+      } else if (response.status >= 500) {
+        errorMessage = `伺服器內部錯誤 (${response.status})，請稍後再試`;
+      } else if (response.status === 404) {
+        errorMessage = '登入逾時，請重新登入\n如果錯誤仍然存在 請通知網站管理員';
+      }
+      
+      throw new Error(errorMessage);
+    }
+
+    return response.json();
+  }
+
+  async get<T>(endpoint: string): Promise<T> {
+    const response = await this.retryRequest(() =>
+      fetch(`${API_BASE_URL}${endpoint}`, {
+        method: 'GET',
+        headers: this.getAuthHeaders()
+      })
+    );
+
+    if (!response.ok) {
+      let errorMessage = '請求失敗';
+      try {
+        const error = await response.json();
+        errorMessage = error.detail || error.message || `HTTP ${response.status}: ${response.statusText}`;
+      } catch {
+        errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+      }
+      
+      // 提供更詳細的錯誤資訊
+      if (response.status === 0 || !response.status) {
+        errorMessage = '網路連接失敗，請檢查網路設定和伺服器地址';
+      } else if (response.status >= 500) {
+        errorMessage = `伺服器內部錯誤 (${response.status})，請稍後再試`;
+      } else if (response.status === 404) {
+        errorMessage = '登入逾時，請重新登入\n如果錯誤仍然存在 請通知網站管理員';
+      }
+      
+      throw new Error(errorMessage);
+    }
+
+    return response.json();
+  }
+    // 測試API連接的方法
+  async testConnection(): Promise<boolean> {    try {
+      // 檢查是否使用反向代理
+      const isUsingProxy = window.location.port === '' || window.location.port === '80' || window.location.port === '443';
+      
+      let healthUrl: string;
+      if (isUsingProxy) {
+        // 使用反向代理的健康檢查路徑
+        healthUrl = `${window.location.protocol}//${window.location.host}/health`;
+      } else {
+        // 直接訪問後端的健康檢查
+        healthUrl = `${API_BASE_URL.replace('/api', '')}/health`;
+      }
+      
+      const response = await fetch(healthUrl, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  }
+  
+  // 獲取當前API基礎URL
+  getBaseURL(): string {
+    return API_BASE_URL;
+  }
+
+  // 用戶登入 (自動執行用戶資訊爬取)
+  async login(loginData: LoginRequest): Promise<StudentData> {
+    console.log('🔐 開始登入流程...');
+    const result = await this.post<StudentData>('/auth/login', loginData);
+    
+    if (result.detailed_info) {
+      console.log('✅ 登入成功，已自動獲取詳細用戶資訊');
+      console.log(`📋 資料來源: ${result.detailed_info.extraction_source}`);
+      console.log(`⏰ 更新時間: ${result.detailed_info.extraction_time}`);
+    } else {
+      console.log('⚠️ 登入成功，但詳細資訊獲取失敗');
+    }
+    
+    return result;
+  }
+
+  // 獲取詳細學生資訊
+  async getDetailedStudentInfo(studentId: string): Promise<DetailedStudentInfo> {
+    console.log('🔍 獲取詳細學生資訊...');
+    return this.get<DetailedStudentInfo>(`/student/detailed-info/${studentId}`);
+  }  // 獲取課表 (自動執行課表爬取)
+  async getSchedule(studentId: string): Promise<Schedule> {
+    console.log('📅 開始獲取課表...');
+    const result = await this.get<Schedule>(`/student/schedule/${studentId}`);
+    console.log('✅ 課表獲取完成');
+    return result;
+  }
+  // 獲取指定學期課表
+  async getSemesterSchedule(studentId: string, academicYear: string = "113", semester: string = "2"): Promise<any> {
+    console.log(`📅 開始獲取 ${academicYear} 學年第 ${semester} 學期課表...`);
+    const result = await this.get<any>(`/student/schedule/semester/${studentId}?academic_year=${academicYear}&semester=${semester}`);
+    console.log('✅ 學期課表獲取完成', result);
+    return result;
+  }
+
+  // 獲取學期進度資訊
+  async getSemesterProgress(): Promise<SemesterProgress> {
+    return this.get<SemesterProgress>('/semester/semester-progress');
+  }  // 成績查詢相關API
+  async getCurrentGrades(studentId: string): Promise<GradesResponse> {
+    return this.get<GradesResponse>(`/grades/current/${studentId}`);
+  }
+
+  async getSemesterGrades(studentId: string, academicYear: string = "113", semester: string = "2"): Promise<GradesResponse> {
+    return this.get<GradesResponse>(`/grades/semester/${studentId}?academic_year=${academicYear}&semester=${semester}`);
+  }
+
+  async getGradesSummary(studentId: string): Promise<GradesSummary> {
+    return this.get<GradesSummary>(`/grades/summary/${studentId}`);
+  }
+
+  // 請假查詢相關API
+  async getCurrentLeaves(studentId: string): Promise<LeavesResponse> {
+    console.log('📝 開始獲取當前學期請假記錄...');
+    const result = await this.get<LeavesResponse>(`/leaves/current/${studentId}`);
+    console.log('✅ 請假記錄獲取完成');
+    return result;
+  }
+
+  async getSemesterLeaves(studentId: string, academicYear: string = "113", semester: string = "2"): Promise<LeavesResponse> {
+    console.log(`📝 開始獲取 ${academicYear} 學年度第 ${semester} 學期請假記錄...`);
+    const result = await this.get<LeavesResponse>(`/leaves/semester/${studentId}?academic_year=${academicYear}&semester=${semester}`);
+    console.log('✅ 請假記錄獲取完成');
+    return result;
+  }
+
+  // 期中預警查詢相關API
+  async getCurrentMidWarning(studentId: string): Promise<MidWarningResponse> {
+    console.log('⚠️ 開始獲取當前學期期中預警...');
+    const result = await this.get<MidWarningResponse>(`/midwarning/current/${studentId}`);
+    console.log('✅ 期中預警獲取完成');
+    return result;
+  }
+
+  async getSemesterMidWarning(studentId: string, academicYear: string = "113", semester: string = "2"): Promise<MidWarningResponse> {
+    console.log(`⚠️ 開始獲取 ${academicYear} 學年度第 ${semester} 學期期中預警...`);
+    const result = await this.get<MidWarningResponse>(`/midwarning/semester/${studentId}?academic_year=${academicYear}&semester=${semester}`);
+    console.log('✅ 期中預警獲取完成');
+    return result;
+  }
+
+  async getMidWarningSummary(studentId: string): Promise<MidWarningSummary> {
+    return this.get<MidWarningSummary>(`/midwarning/summary/${studentId}`);
+  }
+
+  // 登出
+  async logout(studentId: string): Promise<{ message: string }> {
+    return this.post('/auth/logout', { student_id: studentId });
+  }
+}
+
+export const apiService = new ApiService();

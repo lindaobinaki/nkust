@@ -1,0 +1,36 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+redis==5.0.1
+httpx==0.25.2
+beautifulsoup4==4.12.2
+lxml==4.9.3
+python-multipart==0.0.6
+pydantic==2.5.0
+python-dotenv==1.0.0
+requests==2.31.0
+ddddocr==1.4.11
+urllib3>=1.25.8,<2.0.0
+requests-html==0.10.0
+pyppeteer==1.0.2
+pypasser
+# PDF 生成支援
+weasyprint==61.2
+cairocffi==1.7.0
+# 性能監控和優化
+psutil==5.9.6
+asyncio-throttle==1.0.2
+aiofiles==23.2.1
+# HTTP 客戶端優化
+httptools==0.6.1
+# 多進程支援
+gunicorn==21.2.0
+# asyncio 和連接池優化
+aiohttp==3.9.1
+aioredis==2.0.1
+aiocache==0.12.2
+async-timeout==4.0.3
+# SSL/TLS 支援
+certifi==2023.11.17
+# 快取和限流
+cachetools==5.3.2
+asyncio-mqtt==0.16.1

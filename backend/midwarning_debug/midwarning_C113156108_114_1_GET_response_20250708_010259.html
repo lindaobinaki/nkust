@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>校務系統行動版 | 期中預警查詢</title>
+    <meta name="format-detection" content="telephone=no" />
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Add to home screen -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="~/icon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="校務行動版">
+    <link rel="apple-touch-icon" sizes="57x57" href="/icon/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/icon/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/icon/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/icon/apple-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/icon/apple-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/icon/apple-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/icon/apple-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icon/apple-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-icon-180x180.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon/apple-icon.png" />
+    <link rel="shortcut icon" href="/icon/favicon.ico" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css" />
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" />
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="/lib/sweetalert2/theme-bootstrap-4/bootstrap-4.min.css" />
+    <!-- Theme style -->
+    <link rel="stylesheet" href="/lib/admin-lte/css/adminlte.min.css" />
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" />
+    <!-- Google Font: Noto Sans TC (思源黑體) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+TC&display=swap" />
+    <!-- Custom style -->
+    <link rel="stylesheet" href="/css/layout.css" />
+    <!--Switch Button-->
+    <link href="/css/SwitchButton/bootstrap-switch.min.css" rel="stylesheet" />
+    
+    <link href="/lib/select2/dist/css/select2.min.css" rel="stylesheet" />
+<link href="/lib/select2/bs4/dist/select2-bootstrap.min.css" rel="stylesheet" />
+<link href="/lib/gijgo/css/gijgo.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="/lib/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.min.css" rel="stylesheet" />
+<link href="/lib/bootstrap4-toggle/bootstrap4-toggle.min.css" rel="stylesheet" />
+<link href="/lib/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/lib/datatables/css/dataTables.bootstrap4.css" />
+<link rel="stylesheet" href="/lib/datatables/css/rowGroup.bootstrap4.min.css" />
+<link rel="stylesheet" href="/lib/datatables.net-responsive-bs4/responsive.bootstrap4.min.css" />
+<link rel="stylesheet" href="/lib/datatables.net-fixedheader-bs4/fixedHeader.bootstrap4.min.css" />
+<style type="text/css">
+    #datatable th, #datatable td {
+        vertical-align: middle;
+    }
+</style>
+    <link href="/css/student/grades/midwarning.css" rel="stylesheet" />
+
+</head>
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+            <!-- Navbar -->
+            <nav class="main-header navbar navbar-expand navbar-dark navbar-lightblue">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a id="toggleSidebar" class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                    </li>
+                </ul>
+
+                <!-- Right navbar links -->
+                <ul class="navbar-nav ml-auto">
+                    <!-- User Dropdown Menu -->
+                    <li class="nav-item dropdown user-menu">
+                        <a class="nav-link" data-toggle="dropdown" href="#">
+                                <div class="user-image-std">
+                                    <img src="/Common/GetStudentPhoto" alt="User Image">
+                                </div>
+                            <span>蔡宗平</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <!-- User image -->
+                            <li class="user-header">
+                                    <div class="img-std">
+                                        <img src="/Common/GetStudentPhoto" class="img-circle" alt="User Image">
+                                    </div>
+                                    <p>C113156108 蔡宗平</p>
+                                    <p>智慧商務系一甲</p>
+                            </li>
+                            <!-- Menu Footer-->
+                            <li class="user-footer">
+                                <div class="text-center">
+                                    <a class="btn btn-default btn-flat" href="/Account/Logout">
+                                        <i class="fas fa-sign-out-alt mr-2"></i>登出
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+            <!-- Main Sidebar Container -->
+            <aside class="main-sidebar sidebar-light-lightblue elevation-4">
+                <!-- Brand Logo -->
+                <a href="/" class="brand-link navbar-lightblue">
+                    <img src="/img/nkust-logo.png" alt="NKUST Logo" class="brand-image img-circle elevation-3">
+                    <span class="brand-text font-weight-light text-white">校務系統行動版</span>
+                </a>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Sidebar Menu -->
+                    <nav class="mt-2">
+                        <ul class="nav nav-pills nav-sidebar nav-child-indent flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                            
+        <li class="nav-item">
+            <a class="nav-link" href="/Home/Index" target="_self">
+                <i class="nav-icon fas fa-home"></i>
+                <p>
+                    首頁
+                </p>
+            </a>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-pencil-alt"></i>
+                <p>
+                    學務資料填報(測試中)
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/FillBasicInformation/FillBasicInformation" target="_self">
+                <i class="nav-icon fas fa-pencil-alt"></i>
+                <p>
+                    學務基本資料填寫
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-user-graduate"></i>
+                <p>
+                    學習歷程紀錄
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Course" target="_self">
+                <i class="nav-icon fas fa-chalkboard-teacher"></i>
+                <p>
+                    課表查詢
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Grades" target="_self">
+                <i class="nav-icon fas fa-chart-line"></i>
+                <p>
+                    成績查詢
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Grades/MidWarning" target="_self">
+                <i class="nav-icon fas fa-exclamation-triangle"></i>
+                <p>
+                    期中預警
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=11" target="_self">
+                <i class="nav-icon fas fa-pencil-ruler"></i>
+                <p>
+                    歷年成績更改必選修
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=24" target="_self">
+                <i class="nav-icon fas fa-heartbeat"></i>
+                <p>
+                    熱心服務申請
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/DisadvantagedBursary" target="_self">
+                <i class="nav-icon fas fa-user-graduate"></i>
+                <p>
+                    弱勢助學金補助查詢
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Military" target="_self">
+                <i class="nav-icon fas fa-universal-access"></i>
+                <p>
+                    兵役申請紀錄
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-pencil-alt"></i>
+                <p>
+                    課程申請 
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Coursedata/Search" target="_self">
+                <i class="nav-icon fas fa-atlas"></i>
+                <p>
+                    課程資料查詢
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=16" target="_self">
+                <i class="nav-icon fas fa-pencil-ruler"></i>
+                <p>
+                    加退選申請
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=6" target="_self">
+                <i class="nav-icon fas fa-pencil-ruler"></i>
+                <p>
+                    學分抵免申請
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-graduation-cap"></i>
+                <p>
+                    學位作業申請 
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=17" target="_self">
+                <i class="nav-icon fas fa-pencil-ruler"></i>
+                <p>
+                    輔系/雙主修
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=10" target="_self">
+                <i class="nav-icon fas fa-pencil-ruler"></i>
+                <p>
+                    學碩士一貫
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=12" target="_self">
+                <i class="nav-icon fas fa-pencil-ruler"></i>
+                <p>
+                    研究生口試申請
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=9" target="_self">
+                <i class="nav-icon fas fa-running"></i>
+                <p>
+                    畢業生離校作業
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=13" target="_self">
+                <i class="nav-icon fas fa-running"></i>
+                <p>
+                    公告退學離校作業
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-user-clock"></i>
+                <p>
+                    請假作業
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Absenteeism" target="_self">
+                <i class="nav-icon fas fa-user-times"></i>
+                <p>
+                    缺曠查詢
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Leave" target="_self">
+                <i class="nav-icon fas fa-user-edit"></i>
+                <p>
+                    請假查詢
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Leave/Create" target="_self">
+                <i class="nav-icon fas fa-user-plus"></i>
+                <p>
+                    請假申請
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/PublicLeave/Create" target="_self">
+                <i class="nav-icon fas fa-plus-square"></i>
+                <p>
+                    公務派遣公假申請
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/PublicLeave" target="_self">
+                <i class="nav-icon fas fa-pen-square"></i>
+                <p>
+                    公務派遣公假查詢
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-user-clock"></i>
+                <p>
+                    獎懲作業
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="https://mobile.nkust.edu.tw/Uploads/Documents/reward/學生版操作手冊.pdf" target="_blank">
+                <i class="nav-icon fas fa-book"></i>
+                <p>
+                    學生獎懲系統手冊
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Reward/CreditFaultOffsetList" target="_self">
+                <i class="nav-icon fas fa-book-reader"></i>
+                <p>
+                    功過相抵
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Reward/GoodDeedsCancellationMain" target="_self">
+                <i class="nav-icon fas fa-book-reader"></i>
+                <p>
+                    行善銷過
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-bus"></i>
+                <p>
+                    校車預約
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Bus/Index" target="_self">
+                <i class="nav-icon fas fa-info-circle"></i>
+                <p>
+                    公告訊息
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Bus/Timetable" target="_self">
+                <i class="nav-icon far fa-calendar-alt"></i>
+                <p>
+                    班次預約
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Bus/Reserve" target="_self">
+                <i class="nav-icon far fa-calendar-plus"></i>
+                <p>
+                    預約紀錄
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Bus/Illegal" target="_self">
+                <i class="nav-icon far fa-calendar-times"></i>
+                <p>
+                    違規紀錄
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Bus/Ride" target="_self">
+                <i class="nav-icon far fa-calendar-check"></i>
+                <p>
+                    上車紀錄
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-dollar-sign"></i>
+                <p>
+                    經費申請
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=5" target="_self">
+                <i class="nav-icon fas fa-hand-holding-usd"></i>
+                <p>
+                    新生入學奬學金
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/Bursary/BursaryMain" target="_self">
+                <i class="nav-icon fas fa-comment-dollar"></i>
+                <p>
+                    獎助學金
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/RentSubsidy" target="_self">
+                <i class="nav-icon fas fa-house-user"></i>
+                <p>
+                    校外住宿租金補貼
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-solid fa-stamp"></i>
+                <p>
+                    各類證明書
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/CadreProve" target="_self">
+                <i class="nav-icon fas fa-solid fa-stamp"></i>
+                <p>
+                    幹部證明書
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/ConductCert" target="_self">
+                <i class="nav-icon fas fa-solid fa-stamp"></i>
+                <p>
+                    操行成績證明書
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Student/RewardCert" target="_self">
+                <i class="nav-icon fas fa-solid fa-stamp"></i>
+                <p>
+                    獎懲證明書
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=25" target="_self">
+                <i class="nav-icon fas fa-solid fa-stamp"></i>
+                <p>
+                    熱心服務證明
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=7" target="_self">
+                <i class="nav-icon fas fa-solid fa-stamp"></i>
+                <p>
+                    學籍成績證明
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item has-treeview">
+            <a class="nav-link" href="#">
+                <i class="nav-icon fas fa-bullhorn"></i>
+                <p>
+                    校園資訊
+                    <i class="right fas fa-angle-left"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=19" target="_self">
+                <i class="nav-icon far fa-futbol"></i>
+                <p>
+                    活動訊息平台
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="https://www.facebook.com/nkust4u/" target="_blank">
+                <i class="nav-icon fab fa-facebook-square"></i>
+                <p>
+                    高科人讚出來FB
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="https://www.instagram.com/nkust4u/" target="_blank">
+                <i class="nav-icon fab fa-instagram-square"></i>
+                <p>
+                    高科人讚出來IG
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="https://www.youtube.com/channel/UCk7QGAi2QAFrH63mPPX-apw/" target="_blank">
+                <i class="nav-icon fab fa-youtube"></i>
+                <p>
+                    高科Youtube
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="https://www.facebook.com/NKUST2018" target="_blank">
+                <i class="nav-icon fab fa-facebook-square"></i>
+                <p>
+                    高科Facebook
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=20" target="_self">
+                <i class="nav-icon fas fa-phone-alt"></i>
+                <p>
+                    校內分機
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="http://www.lib.nkust.edu.tw" target="_blank">
+                <i class="nav-icon fas fa-book-open"></i>
+                <p>
+                    圖書館
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="https://suggest.nkust.edu.tw" target="_blank">
+                <i class="nav-icon fas fa-paper-plane"></i>
+                <p>
+                    校務建言
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Lost/Index" target="_self">
+                <i class="nav-icon fab fa-searchengin"></i>
+                <p>
+                    失物招領
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Plugin/Index?id=021" target="_self">
+                <i class="nav-icon far fa-futbol"></i>
+                <p>
+                    軟體管理系統
+                </p>
+            </a>
+        </li>
+
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfAOZaF-aM4XwuJRXaSp1uzZ1nZqhl7M6-oc4xWrCbM4tqcuw/viewform" target="_blank">
+                <i class="nav-icon fas fa-mail-bulk"></i>
+                <p>
+                    網路問題通報
+                </p>
+            </a>
+        </li>
+
+                        </ul>
+                    </nav>
+                    <!-- /.sidebar-menu -->
+                </div>
+                <!-- /.sidebar -->
+            </aside>
+
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper ">
+            <!-- Content Header (Page header) -->
+            <section class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1>期中預警查詢</h1>
+                        </div>
+                    </div>
+                </div><!-- /.container-fluid -->
+            </section>
+
+            <!-- Main content -->
+            <section class="content">
+                
+
+<form method="post">
+    <div id="card" class="card">
+        <div class="card-body">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <select class="form-control select2" style="width:100%;" id="Yms" name="Yms">
+                    <option value="114-1">114學年度第1學期</option>
+<option selected="selected" value="113-2">113學年度第2學期</option>
+<option value="113-1">113學年度第1學期</option>
+</select>
+                        <div class="table-responsive mt-3">
+                            <table id="datatable" class="table table-bordered table-hover w-100">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="text-center align-middle d-none d-lg-table-cell">課程名稱</th>
+                                        <th class="text-center align-middle d-none d-lg-table-cell">班級名稱</th>
+                                        <th class="text-center align-middle d-none d-lg-table-cell">組別</th>
+                                        <th class="text-center align-middle d-none d-lg-table-cell" width="14%">授課教師</th>
+                                        <th class="text-center align-middle d-none d-lg-table-cell">預警</th>
+                                        <th class="text-center align-middle d-none d-lg-table-cell">預警原因</th>
+                                        <th class="text-center align-middle d-none d-lg-table-cell">備註</th>
+                                        <th class="text-center align-middle d-table-cell d-lg-none">期中預警明細表</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                        <tr class="bg-cream">
+                                            <td class="align-middle d-none d-lg-table-cell">管理數學</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">智慧商務系一甲</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">01</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">黃天受</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">是</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">期中考(或作業)成績不佳</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"> </td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">管理數學</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>智慧商務系一甲</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">01</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>黃天受</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td>是</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3">期中考(或作業)成績不佳</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"> </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">程式設計(二)</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">智慧商務系一甲</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">01</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">蘇東士</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">程式設計(二)</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>智慧商務系一甲</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">01</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>蘇東士</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">Linux系統管理與應用</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">智慧商務系一甲</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">01</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">謝文川</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">否</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"> </td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">Linux系統管理與應用</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>智慧商務系一甲</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">01</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>謝文川</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td>否</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"> </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">服務創新</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">智慧商務系一甲</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">01</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">張俊陽</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">服務創新</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>智慧商務系一甲</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">01</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>張俊陽</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">伺服器端網頁設計</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">智慧商務系一甲</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">01</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">柯博昌</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">伺服器端網頁設計</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>智慧商務系一甲</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">01</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>柯博昌</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">中文閱讀與表達(二)</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">基礎四技一甲(燕</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">13</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">楊惠娟</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">中文閱讀與表達(二)</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>基礎四技一甲(燕</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">13</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>楊惠娟</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">校訂(六)創意與創新</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">博雅四技一甲(燕</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">04</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">戴秀倫</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">否</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"> </td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">校訂(六)創意與創新</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>博雅四技一甲(燕</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">04</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>戴秀倫</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td>否</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"> </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">數位通識(科技)-輕鬆學力學</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">博雅四技三甲(楠</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">01</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">線上教師</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">數位通識(科技)-輕鬆學力學</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>博雅四技三甲(楠</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">01</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>線上教師</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">實用英文(二)</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">外語四技一甲(燕</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">06</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">林姿汶</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">實用英文(二)</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>外語四技一甲(燕</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">06</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>林姿汶</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="">
+                                            <td class="align-middle d-none d-lg-table-cell">體育(二)</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">四體一甲(燕巢)</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">04</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">林暐庭</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell">否</td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"></td>
+                                            <td class="text-center align-middle d-none d-lg-table-cell"> </td>
+                                            <td class="align-middle d-table-cell d-lg-none p-0">
+                                                <table class="table table-borderless table-sm mt-3">
+                                                    <tbody>
+                                                        <tr>
+                                                            <th scope="row" colspan="4" class="text-info text-lg">體育(二)</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row" class="title-field-1">班級名稱：</th>
+                                                            <td>四體一甲(燕巢)</td>
+                                                            <th scope="row" class="title-field-2">組別：</th>
+                                                            <td class="title-field-2">04</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">授課教師：</th>
+                                                            <td>林暐庭</td>
+                                                            <th scope="row">預警：</th>
+                                                            <td>否</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">預警原因：</th>
+                                                            <td colspan="3"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th scope="row">備註：</th>
+                                                            <td colspan="3"> </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul class="text-sm text-muted mt-3 note">
+                            <li>畫面上會出現所有選課資料。</li>
+                            <li>預警欄位出現「是」，表示該科目已被任課教師列為預警名單，請務必加強課業並認真學習，以避免不及格科目之學分數連續兩學期達該學期二分之一，而遭學校退學處分。</li>
+                            <li>備註：預警原因之其他說明。</li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8BRVLYlctMRBl-qBvsa0ILq0FJ0slkiuKhZalQMaKH1cJADKrheDYg9HOYrwhqN9ShvESDXMuasPP81MCKLZU-OepV0A0cZZPjkIMEweW0-q_h6qmMfVlY3m_QxQ98O_kMNE3NWudbPuN_oJDZwmlxKQr6ij_uGEpBDssl2fN5KEldpAZ185K3f6eGsvNqtULg" /></form>
+
+
+            </section>
+            <!-- /.content -->
+
+            <a id="back-to-top" href="#" class="btn btn-primary back-to-top" role="button" aria-label="Scroll to top">
+                <i class="fas fa-chevron-up"></i>
+            </a>
+        </div>
+        <!-- /.content-wrapper -->
+
+        <footer class="main-footer ">
+            <div class="float-right d-none d-sm-block">
+                Powered by AdminLTE
+            </div>
+            <strong>Copyright &copy; <a href="https://www.nkust.edu.tw">國立高雄科技大學</a></strong> 版權所有
+        </footer>
+    </div>
+    <!-- jQuery -->
+    <script src="/lib/jquery/jquery.min.js"></script>
+    <!-- ./wrapper -->
+    <!-- es6-object-assign -->
+    <script src="/lib/es6-object-assign/dist/object-assign-auto.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- bs-custom-file-input -->
+    <script src="/lib/bs-custom-file-input/bs-custom-file-input.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="/lib/sweetalert2/dist/sweetalert2.min.js"></script>
+    <script src="/lib/promise-polyfill/polyfill.min.js"></script>
+    <script>
+    const Confirm = Swal.mixin({
+        icon: 'warning',
+        title: '您確定刪除此筆資料？',
+        showCancelButton: true,
+        confirmButtonColor: 'btn btn-primary',
+        cancelButtonColor: 'btn btn-secondary',
+        confirmButtonText: '確定',
+        cancelButtonText: '取消'
+    });
+
+    $(function () {
+
+    });
+
+    /**
+     * 顯示 SweetAlert2 成功或失敗訊息
+     * @param {string} notification 訊息內容 json 格式字串
+     */
+    function showNotificationByJsonString(notification) {
+        var notification = JSON.parse(notification);
+        Swal.fire({
+            icon: (notification.success ? 'success' : 'error'),
+            title: notification.title,
+            text: notification.text
+        });
+    }
+
+    /**
+     * 顯示 SweetAlert2 訊息
+     * @param {string} icon 訊息圖示
+     * @param {string} title 訊息標題
+     * @param {string} text 訊息內容
+     */
+    function showNotification(icon, title, text) {
+        Swal.fire({
+            icon: icon,
+            title: title,
+            text: text
+        });
+    }
+
+    /**
+     * 顯示 SweetAlert2 訊息，按確定後執行指定事件
+     * @param {string} icon 訊息圖示
+     * @param {string} title 訊息標題
+     * @param {string} text 訊息內容
+     * @param {event} resultEvent 事件物件
+     */
+    function showNotificationHandling(icon, title, text, resultEvent) {
+        Swal.fire({
+            icon: icon,
+            title: title,
+            text: text
+        }).then(resultEvent);
+    }
+
+    /**
+     * 顯示 SweetAlert2 toast 訊息
+     * @param {string} icon 訊息圖示
+     * @param {string} title 訊息標題
+     * @param {number} timer 顯示毫秒
+     */
+    function showToast(icon, title, timer) {
+        Swal.fire({
+            toast: true,
+            position: 'center',
+            showConfirmButton: false,
+            icon: icon,
+            title: title,
+            timer: timer
+        });
+    }
+
+    /**
+     * 顯示 SweetAlert2 刪除資料確認訊息，按確定後 submit 父表單
+     * @param {event} e 事件物件(用來抓取父表單物件)
+     */
+    function showDeleteConfirm(e) {
+        Confirm.fire().then(function (result) {
+            if (result.value) {
+                $(e).closest('form').submit();
+            }
+        });
+    }
+
+    /**
+     * 顯示 SweetAlert2 刪除資料確認訊息，按確定後執行指定事件
+     * @param {event} resultEvent 事件物件
+     */
+    function showDeleteConfirmHandling(resultEvent) {
+        Confirm.fire().then(resultEvent);
+    }
+</script>
+
+    <!-- jQuery BlockUI -->
+    <script src="/lib/jquery-blockui/jquery.blockUI.js"></script>
+    <!-- AdminLTE App -->
+    <script src="/lib/admin-lte/js/adminlte.min.js"></script>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC7GTL4TRZ"></script>
+    <script src="/js/ga.js"></script>
+    <!-- Custom script -->
+    <script src="/js/layout.js"></script>
+    <!--Switch Button-->
+    <script src="/js/SwitchButton/bootstrap-switch.min.js"></script>
+    <!--TWzipcode-->
+    <script src="/lib/jQuery-TWzipcode-master/jquery.twzipcode.min.js"></script>
+    
+    <script src="/lib/jquery-validation/jquery.validate.min.js"></script>
+<script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="/lib/jquery-ajax-unobtrusive/dist/jquery.unobtrusive-ajax.min.js"></script>
+<script src="/lib/select2/dist/js/select2.min.js"></script>
+<script src="/lib/select2/dist/js/i18n/zh-TW.js"></script>
+<script src="/lib/gijgo/js/gijgo.min.js"></script>
+<script src="/lib/gijgo/js/messages/messages.zh-tw.min.js"></script>
+<script src="/lib/moment.js/moment-with-locales.min.js"></script>
+<script src="/lib/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.min.js"></script>
+<script src="/lib/bootstrap4-toggle/bootstrap4-toggle.min.js"></script>
+<script>
+    //Set select2 default options
+    var select2Options = {
+        language: 'zh-TW',
+        theme: 'bootstrap',
+        minimumResultsForSearch: Infinity
+    };
+
+    $(function () {
+        $('.select2').select2(select2Options);
+    });
+
+    /**
+     * 顯示SweetAlert2成功或失敗訊息
+     * @param {string} notification 訊息內容json格式字串
+     */
+    function showNotification(notification) {
+        var notification = JSON.parse(notification);
+        Swal.fire({
+            icon: (notification.success ? 'success' : 'error'),
+            title: notification.title,
+            text: notification.text
+        });
+    }
+
+    /**
+     * 顯示刪除資料確認訊息，按確定後submit父表單
+     * @param {event} e 事件物件(用來抓取父表單物件)
+     */
+    function showDeleteConfirm(e) {
+        Swal.fire({
+            icon: 'warning',
+            title: '您確定刪除此筆資料？',
+            showCancelButton: true,
+            confirmButtonColor: 'btn btn-primary',
+            cancelButtonColor: 'btn btn-secondary',
+            confirmButtonText: '確定',
+            cancelButtonText: '取消'
+        }).then(function (result) {
+            if (result.value) {
+                $(e).closest('form').submit();
+            }
+        });
+    }
+</script>
+    <script src="/lib/datatables/js/jquery.dataTables.min.js"></script>
+<script src="/lib/datatables/js/dataTables.bootstrap4.min.js"></script>
+<script src="/lib/datatables/js/dataTables.rowGroup.min.js"></script>
+<script src="/lib/datatables/js/rowGroup.bootstrap4.min.js"></script>
+<script src="/lib/datatables/js/dataTables.responsive.min.js"></script>
+<script src="/lib/datatables.net-responsive-bs4/responsive.bootstrap4.min.js"></script>
+<script src="/lib/datatables/js/dataTables.fixedHeader.min.js"></script>
+<script src="/lib/datatables.net-fixedheader-bs4/fixedHeader.bootstrap4.min.js"></script>
+<script>
+    //Set datatables default options
+    var datatableOptions = {
+        language: {
+            url: '/lib/datatables/js/chinese-traditional.json'
+        },
+        lengthChange: false,
+        searching: false,
+        fixedHeader: true,
+        scrollY: '80vh',
+        scrollCollapse: true,
+        responsive: true,
+        columnDefs: [
+            { responsivePriority: 1, targets: 0 },
+            { responsivePriority: 2, targets: -1 }
+        ]
+    };
+
+    $(function () {
+        //選單收合時與視窗縮放時，調整 DataTables 寬度
+        $('#toggleSidebar').on('collapsed.lte.pushmenu', resizeDataTables);
+        $('#toggleSidebar').on('shown.lte.pushmenu', resizeDataTables);
+        $(window).resize(resizeDataTables);
+    });
+
+    /**
+     * 調整 DataTables 寬度
+     */
+    function resizeDataTables() {
+        setTimeout(function () {
+            $($.fn.dataTable.tables(true)).DataTable().columns.adjust().draw();
+        }, 300);
+    }
+</script>
+    <script src="/js/student/grades/midwarning.js"></script>
+
+</body>
+</html>

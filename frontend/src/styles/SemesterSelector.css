@@ -1,0 +1,189 @@
+/* 學期選擇器通用樣式 */
+.semester-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.semester-selector label {
+  font-weight: 600;
+  color: #333;
+  margin-right: 5px;
+  white-space: nowrap;
+}
+
+.semester-selector select {
+  padding: 8px 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+}
+
+.semester-selector select:hover {
+  border-color: #007bff;
+}
+
+.semester-selector select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.semester-selector select:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 重新整理按鈕樣式 */
+.semester-selector .refresh-btn {
+  background: #007bff;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+  height: 36px;
+  line-height: 1;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.semester-selector .refresh-btn:hover:not(:disabled) {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+
+.semester-selector .refresh-btn:active {
+  transform: translateY(0);
+}
+
+.semester-selector .refresh-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+/* 響應式設計 */
+@media (max-width: 1024px) {
+  .semester-selector {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .semester-selector {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+
+  .semester-selector > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .semester-selector label {
+    min-width: 80px;
+    font-size: var(--font-sm);
+  }
+
+  .semester-selector select {
+    flex: 1;
+    min-width: unset;
+    min-height: 48px;
+    font-size: 16px; /* 防止 iOS Safari 縮放 */
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .semester-selector .refresh-btn {
+    margin-left: 0;
+    margin-top: var(--spacing-sm);
+    width: 100%;
+    min-height: 48px;
+    font-size: var(--font-md);
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .semester-selector {
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+  }
+
+  .semester-selector > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-xs);
+  }
+
+  .semester-selector label {
+    min-width: unset;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .semester-selector select {
+    padding: var(--spacing-md);
+  }
+}
+
+/* 橫向手機優化 */
+@media (max-width: 768px) and (orientation: landscape) {
+  .semester-selector {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .semester-selector > div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .semester-selector .refresh-btn {
+    margin-top: 0;
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 120px;
+  }
+}
+
+/* 觸控優化 */
+@media (hover: none) and (pointer: coarse) {
+  .semester-selector select {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .semester-selector .refresh-btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}

@@ -1,0 +1,319 @@
+/* RWDTest.css - 響應式設計測試頁面樣式 */
+
+.rwd-test-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: var(--spacing-md);
+}
+
+.rwd-test-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  color: white;
+}
+
+.rwd-test-header h1 {
+  font-size: var(--font-3xl);
+  margin-bottom: var(--spacing-sm);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.rwd-test-header p {
+  font-size: var(--font-lg);
+  opacity: 0.9;
+}
+
+.test-section {
+  background-color: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow);
+}
+
+.test-section h2 {
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-2xl);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: var(--spacing-sm);
+}
+
+/* 響應式表格演示 */
+.responsive-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+.responsive-table th,
+.responsive-table td {
+  padding: var(--spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.responsive-table th {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.responsive-table tr:hover {
+  background-color: rgba(25, 118, 210, 0.05);
+}
+
+/* 手機導航演示 */
+.mobile-nav-demo {
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.mobile-nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.mobile-menu-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: var(--font-xl);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.mobile-menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-list li {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-nav-list li:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-list a {
+  display: block;
+  padding: var(--spacing-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-nav-list a:hover {
+  background-color: var(--background-color);
+}
+
+/* 斷點資訊顯示 */
+.breakpoint-info {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.breakpoint-item {
+  display: none;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  text-align: center;
+  min-width: 150px;
+}
+
+.breakpoint-label {
+  display: block;
+  font-weight: 600;
+  font-size: var(--font-lg);
+  margin-bottom: var(--spacing-xs);
+}
+
+.breakpoint-range {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+/* 觸控演示 */
+.touch-demo {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.touch-demo .btn {
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* 響應式斷點樣式 */
+@media (max-width: 767px) {
+  .rwd-test-page {
+    padding: var(--spacing-sm);
+  }
+  
+  .rwd-test-header h1 {
+    font-size: var(--font-2xl);
+  }
+  
+  .test-section {
+    padding: var(--spacing-md);
+  }
+  
+  .test-section h2 {
+    font-size: var(--font-xl);
+  }
+  
+  /* 手機上顯示表格卡片模式 */
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table th,
+  .responsive-table td,
+  .responsive-table tr {
+    display: block;
+  }
+  
+  .responsive-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  .responsive-table tr {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+  
+  .responsive-table td {
+    border: none;
+    padding: var(--spacing-xs) 0;
+    position: relative;
+    padding-left: 50%;
+  }
+  
+  .responsive-table td:before {
+    content: attr(data-label) ": ";
+    position: absolute;
+    left: 6px;
+    width: 45%;
+    text-align: left;
+    font-weight: 600;
+    color: var(--primary-color);
+  }
+  
+  .mobile-nav-list {
+    display: none;
+  }
+  
+  .mobile-nav-demo.active .mobile-nav-list {
+    display: block;
+  }
+  
+  .breakpoint-item.visible-mobile {
+    display: block;
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+  
+  .touch-demo {
+    flex-direction: column;
+  }
+  
+  .touch-demo .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rwd-test-header h1 {
+    font-size: var(--font-3xl);
+  }
+  
+  .breakpoint-item.visible-tablet {
+    display: block;
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+  
+  .touch-demo .btn {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .breakpoint-item.visible-desktop {
+    display: block;
+    background-color: #e3f2fd;
+    color: #1976d2;
+  }
+}
+
+/* 高對比模式支援 */
+@media (prefers-contrast: high) {
+  .responsive-table th {
+    background-color: #000000;
+  }
+  
+  .breakpoint-item {
+    border: 2px solid;
+  }
+}
+
+/* 動畫偏好設定 */
+@media (prefers-reduced-motion: reduce) {
+  .responsive-table tr,
+  .mobile-nav-list a,
+  .btn {
+    transition: none;
+  }
+}
+
+/* 列印樣式 */
+@media print {
+  .rwd-test-page {
+    background: white;
+    color: black;
+  }
+  
+  .mobile-nav-demo,
+  .touch-demo {
+    display: none;
+  }
+  
+  .test-section {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
